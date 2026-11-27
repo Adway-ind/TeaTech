@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useSettings } from '../context/SettingsContext.jsx';
 import { api } from '../services/api.js';
+import { assetUrl } from '../services/config.js';
 
 /**
  * Festival seasons for customer screens (menu, cart, tracking, bill) and the
@@ -277,7 +278,7 @@ export function SeasonCard({ season, className = '', big = false }) {
   if (season.cardImage) {
     return (
       <div className={`${className} animate-pop-in relative overflow-hidden rounded-3xl shadow-lg`}>
-        <img src={season.cardImage} alt={season.greeting} className="block h-auto w-full" />
+        <img src={assetUrl(season.cardImage)} alt={season.greeting} className="block h-auto w-full" />
         {season.preview && <PreviewChip className="absolute top-3 left-3 bg-black/40" />}
       </div>
     );

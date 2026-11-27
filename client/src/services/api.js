@@ -1,7 +1,8 @@
 import axios from 'axios';
 import { getSessionId, getToken, setToken } from '../utils/session.js';
+import { API_ORIGIN } from './config.js';
 
-export const api = axios.create({ baseURL: '/api', timeout: 15000 });
+export const api = axios.create({ baseURL: `${API_ORIGIN}/api`, timeout: 15000 });
 
 api.interceptors.request.use((config) => {
   config.headers['X-Customer-Session'] = getSessionId();

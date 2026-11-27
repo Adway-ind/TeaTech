@@ -8,6 +8,7 @@ import { useToast } from '../../context/ToastContext.jsx';
 import WeightPicker from '../../components/WeightPicker.jsx';
 import { useMenu } from '../../hooks/useMenu.js';
 import { formatWeight, isWeight, measureOf, minAmount, priceUnitOf, unitLabel, weightPrice } from '../../utils/format.js';
+import { assetUrl } from '../../services/config.js';
 
 /** First sentence of the description, used as the short subtitle on the photo. */
 function subtitleOf(product, category) {
@@ -101,7 +102,7 @@ export default function ProductDetails() {
           {photo ? (
             <>
               <img
-                src={product.image}
+                src={assetUrl(product.image)}
                 alt={product.name}
                 className={`absolute inset-0 -z-10 size-full object-cover ${soldOut ? 'grayscale' : ''}`}
               />

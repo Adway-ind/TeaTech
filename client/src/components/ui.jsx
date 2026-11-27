@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Coffee, Loader2, Minus, Package, Plus, Utensils, X } from 'lucide-react';
 import { STATUS_LABEL } from '../utils/format.js';
+import { assetUrl } from '../services/config.js';
 
 export function Spinner({ className = 'size-5' }) {
   return <Loader2 className={`animate-spin text-stone-400 ${className}`} />;
@@ -149,7 +150,7 @@ export function QuantityStepper({ value, onChange, min = 0, max = 50, size = 'md
 /** Product photo, or a warm placeholder with the first letter. */
 /** Product photo, or a warm placeholder with a food icon for its category. */
 export function ProductImage({ src, name, category, className = '' }) {
-  if (src) return <img src={src} alt={name} loading="lazy" className={`object-cover ${className}`} />;
+  if (src) return <img src={assetUrl(src)} alt={name} loading="lazy" className={`object-cover ${className}`} />;
   return (
     <div className={`flex items-center justify-center bg-gradient-to-br from-amber-50 via-orange-50 to-stone-100 ${className}`} aria-hidden>
       <span className="drop-shadow-sm">{emojiFor(name, category)}</span>

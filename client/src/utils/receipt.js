@@ -1,6 +1,7 @@
 import { festivalReceiptLine } from '../components/Festival.jsx';
 import { formatDateTime, formatWeight, unitLabel } from './format.js';
 import { COMPOSITION_NOTE, gstSummary, gstTitle, inclusiveNote, itemColumns, rowValue, taxRows } from './tax.js';
+import { assetUrl } from '../services/config.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -76,7 +77,7 @@ export function receiptHtml(bill, settings, money, qr) {
   .foot { white-space: pre-line; margin-top: 3px; }
 </style></head><body>
   <div class="center">
-    ${settings.logo ? `<img src="${esc(settings.logo)}" alt="" style="width:16mm;height:16mm;object-fit:cover;border-radius:3mm" />` : ''}
+    ${settings.logo ? `<img src="${esc(assetUrl(settings.logo))}" alt="" style="width:16mm;height:16mm;object-fit:cover;border-radius:3mm" />` : ''}
     <h1>${esc(settings.cafeName)}</h1>
     ${settings.address ? `<div class="sub">${esc(settings.address)}</div>` : ''}
     ${settings.phone ? `<div class="sub">Ph: ${esc(settings.phone)}</div>` : ''}

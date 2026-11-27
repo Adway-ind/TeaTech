@@ -23,6 +23,7 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import { useSettings } from '../../context/SettingsContext.jsx';
 import { api } from '../../services/api.js';
 import { useSocketEvent } from '../../services/socket.js';
+import { assetUrl } from '../../services/config.js';
 
 // [path, label, icon, exact match, badge key, badge tooltip]
 const LINKS = [
@@ -131,7 +132,7 @@ export default function AdminLayout() {
   const brand = (
     <div className="flex items-center gap-2.5 px-5 py-4">
       {settings.logo ? (
-        <img src={settings.logo} alt="" className="size-9 rounded-xl object-cover" />
+        <img src={assetUrl(settings.logo)} alt="" className="size-9 rounded-xl object-cover" />
       ) : (
         <span className="flex size-9 items-center justify-center rounded-xl bg-brand text-brand-ink">☕</span>
       )}

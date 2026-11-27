@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { ImagePlus, Trash2 } from 'lucide-react';
 import { useToast } from '../context/ToastContext.jsx';
 import { errorMessage, uploadImage } from '../services/api.js';
+import { assetUrl } from '../services/config.js';
 
 /** Upload a photo (JPG/PNG/WEBP, max 3 MB) or clear it. */
 export default function ImageInput({ value, onChange, label = 'Image' }) {
@@ -29,7 +30,7 @@ export default function ImageInput({ value, onChange, label = 'Image' }) {
       <span className="label">{label}</span>
       <div className="flex items-center gap-3">
         <div className="flex size-20 items-center justify-center overflow-hidden rounded-xl border border-dashed border-stone-300 bg-stone-50">
-          {value ? <img src={value} alt="" className="size-full object-cover" /> : <ImagePlus className="size-6 text-stone-300" />}
+          {value ? <img src={assetUrl(value)} alt="" className="size-full object-cover" /> : <ImagePlus className="size-6 text-stone-300" />}
         </div>
         <div className="flex flex-col gap-2">
           <button type="button" className="btn btn-secondary btn-sm" onClick={() => input.current?.click()} disabled={uploading}>

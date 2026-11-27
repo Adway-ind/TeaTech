@@ -3,6 +3,7 @@ import { useSettings } from '../context/SettingsContext.jsx';
 import { formatDateTime, formatWeight, unitLabel } from '../utils/format.js';
 import { COMPOSITION_NOTE, gstSummary, gstTitle, inclusiveNote, itemColumns, rowValue, taxRows } from '../utils/tax.js';
 import { StatusBadge } from './ui.jsx';
+import { assetUrl } from '../services/config.js';
 
 /** Receipt-style bill, also used for printing. */
 export default function BillCard({ bill }) {
@@ -20,7 +21,7 @@ export default function BillCard({ bill }) {
   return (
     <article className="mx-auto w-full max-w-md rounded-3xl bg-white p-6 shadow-sm ring-1 ring-stone-200 print:max-w-none print:shadow-none print:ring-0">
       <header className="text-center">
-        {settings.logo && <img src={settings.logo} alt="" className="mx-auto mb-2 size-14 rounded-xl object-cover" />}
+        {settings.logo && <img src={assetUrl(settings.logo)} alt="" className="mx-auto mb-2 size-14 rounded-xl object-cover" />}
         <h2 className="font-display text-2xl font-bold">{settings.cafeName}</h2>
         {settings.address && <p className="text-xs text-stone-500">{settings.address}</p>}
         {settings.phone && <p className="text-xs text-stone-500">Phone: {settings.phone}</p>}

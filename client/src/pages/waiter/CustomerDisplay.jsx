@@ -4,6 +4,7 @@ import { useSettings } from '../../context/SettingsContext.jsx';
 import { useSocketConnected, useSocketEvent } from '../../services/socket.js';
 import { playPaidSound, unlockAudio } from '../../utils/orders.js';
 import { FestivalLights, FestivalTheme, SeasonCard, SeasonIcon, seasonGradient, useFestival } from '../../components/Festival.jsx';
+import { assetUrl } from '../../services/config.js';
 
 /**
  * Customer display - open this on a phone/tablet on a stand at the counter,
@@ -75,7 +76,7 @@ export default function CustomerDisplay() {
 
   const Logo = () =>
     settings.logo ? (
-      <img src={settings.logo} alt="" className="mx-auto size-20 rounded-2xl object-cover" />
+      <img src={assetUrl(settings.logo)} alt="" className="mx-auto size-20 rounded-2xl object-cover" />
     ) : (
       <span className="mx-auto flex size-20 items-center justify-center rounded-2xl bg-brand text-brand-ink">
         <Coffee className="size-10" />

@@ -9,6 +9,7 @@ import { customerStatusMessage } from '../../utils/format.js';
 import { getTable } from '../../utils/session.js';
 import { playPaidSound } from '../../utils/orders.js';
 import { FestivalLights, FestivalTheme } from '../../components/Festival.jsx';
+import { assetUrl } from '../../services/config.js';
 
 const ACTIVE = ['PLACED', 'ACCEPTED', 'PREPARING', 'READY'];
 
@@ -68,7 +69,7 @@ export default function CustomerLayout() {
         <div className="flex items-center gap-3">
           <Link to="/menu" className="flex min-w-0 flex-1 items-center gap-3">
             {settings.logo ? (
-              <img src={settings.logo} alt="" className="size-10 rounded-xl object-cover" />
+              <img src={assetUrl(settings.logo)} alt="" className="size-10 rounded-xl object-cover" />
             ) : (
               <span className="flex size-10 items-center justify-center rounded-xl bg-brand text-lg text-brand-ink">☕</span>
             )}

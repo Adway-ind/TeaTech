@@ -8,6 +8,7 @@ import { useMenu } from '../../hooks/useMenu.js';
 import { isWeight, measureOf, priceUnitOf, unitLabel } from '../../utils/format.js';
 import { FestivalBanner, SeasonIcon, seasonGradient, useFestival } from '../../components/Festival.jsx';
 import { getTable, readJson, writeJson } from '../../utils/session.js';
+import { assetUrl } from '../../services/config.js';
 
 const ACTIVE = ['PLACED', 'ACCEPTED', 'PREPARING', 'READY'];
 const HEADER_OFFSET = 178; // sticky café header + search + tabs
@@ -80,7 +81,7 @@ function ProductCard({ product, category }) {
       onClick={() => navigate(`/product/${product.id}`)}
     >
       <ProductImage
-        src={product.image}
+        src={assetUrl(product.image)}
         name={product.name}
         category={category}
         className={`size-24 shrink-0 rounded-2xl text-4xl ${soldOut ? 'grayscale' : ''}`}
@@ -188,7 +189,7 @@ function SpecialsCarousel({ products, categoryName }) {
             className="relative isolate flex aspect-[5/4] w-[84%] shrink-0 cursor-pointer snap-start flex-col justify-end overflow-hidden rounded-[2rem] bg-stone-900 p-4 text-white shadow-lg shadow-stone-900/15 sm:aspect-[16/10] sm:w-[78%]"
           >
             {p.image ? (
-              <img src={p.image} alt={p.name} loading="lazy" className="absolute inset-0 -z-10 size-full object-cover" />
+              <img src={assetUrl(p.image)} alt={p.name} loading="lazy" className="absolute inset-0 -z-10 size-full object-cover" />
             ) : (
               <div
                 aria-hidden
@@ -241,7 +242,7 @@ function SeasonSpecials({ products, categoryName }) {
               {photo ? (
                 <>
                   <img
-                    src={p.image}
+                    src={assetUrl(p.image)}
                     alt={p.name}
                     loading="lazy"
                     className={`absolute inset-0 -z-10 size-full object-cover ${p.isAvailable ? '' : 'grayscale'}`}
@@ -287,7 +288,7 @@ function BestsellerGrid({ products, categoryName }) {
               {photo ? (
                 <>
                   <img
-                    src={p.image}
+                    src={assetUrl(p.image)}
                     alt={p.name}
                     loading="lazy"
                     className={`absolute inset-0 -z-10 size-full object-cover ${p.isAvailable ? '' : 'grayscale'}`}

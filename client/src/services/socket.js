@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
 import { getSessionId, getToken } from '../utils/session.js';
+import { API_ORIGIN } from './config.js';
 
 let socket = null;
 let socketKey = null;
@@ -13,7 +14,8 @@ export function getSocket() {
   if (socket && socketKey === key) return socket;
   socket?.disconnect();
   socketKey = key;
-  socket = io({ auth: { token, sessionId }, transports: ['websocket', 'polling'] });
+  // API_ORIGIN empty = same site (dev proxy)
+  socket = io(API_ORIGIN || undefined, { auth: { token, sessionId }, transports: ['websocket', 'polling'] });
   return socket;
 }
 
