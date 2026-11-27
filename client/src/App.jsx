@@ -31,6 +31,7 @@ export default function App() {
     <Routes>
       {/* Customer (no login) */}
       <Route path="/table/:tableId" element={<TableEntry />} />
+
       <Route element={<CustomerLayout />}>
         <Route path="/" element={<Navigate to="/menu" replace />} />
         <Route path="/menu" element={<TableMenu />} />
@@ -45,6 +46,7 @@ export default function App() {
       {/* Staff */}
       <Route path="/staff/login" element={<Login />} />
       <Route path="/staff" element={<Navigate to="/staff/login" replace />} />
+
       <Route
         path="/waiter"
         element={
@@ -53,6 +55,7 @@ export default function App() {
           </RequireStaff>
         }
       />
+
       <Route
         path="/display"
         element={
@@ -61,6 +64,8 @@ export default function App() {
           </RequireStaff>
         }
       />
+
+      {/* Admin */}
       <Route
         path="/admin"
         element={
@@ -83,7 +88,15 @@ export default function App() {
         <Route path="settings" element={<AdminSettings />} />
       </Route>
 
-      <Route path="*" element={<EmptyState title="Page not found">Scan the QR code on your table to see the menu.</EmptyState>} />
+      {/* 404 */}
+      <Route
+        path="*"
+        element={
+          <EmptyState title="Page not found">
+            Scan the QR code on your table to see the menu.
+          </EmptyState>
+        }
+      />
     </Routes>
   );
 }
