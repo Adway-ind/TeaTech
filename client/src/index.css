@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  /* Overwritten at runtime from Admin > Settings > Brand colour */
+  --color-brand: #7a4a2a;
+  /* Set at runtime from the brand colour so text always stays readable: */
+  --color-brand-ink: #ffffff; /* text ON the brand colour (dark if brand is light) */
+  --color-brand-strong: #7a4a2a; /* brand-coloured text on white (darkened if brand is light) */
+  --color-cream: #faf6f0;
+  --color-veg: #16a34a;
+  --color-nonveg: #b91c1c;
+  --color-egg: #d97706;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: #f7f5f2;
+  color: #1c1917;
+  font-family: var(--font-sans);
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+      active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 select-none;
+  }
+  .btn-primary {
+    @apply bg-brand text-brand-ink shadow-sm hover:brightness-110;
+  }
+  .btn-secondary {
+    @apply border border-stone-300 bg-white text-stone-800 hover:bg-stone-50;
+  }
+  .btn-ghost {
+    @apply text-stone-700 hover:bg-stone-100;
+  }
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700;
+  }
+  .btn-lg {
+    @apply rounded-2xl px-5 py-3.5 text-base;
+  }
+  .btn-sm {
+    @apply rounded-lg px-3 py-1.5 text-xs;
+  }
+  .input {
+    @apply w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 outline-none
+      placeholder:text-stone-400 focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:bg-stone-100;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold tracking-wide text-stone-600 uppercase;
+  }
+  .card {
+    @apply rounded-2xl border border-stone-200/80 bg-white shadow-sm;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-pop-in {
+  animation: pop-in 0.25s ease-out;
+}
+
+/* ---- festival themes (components/Festival.jsx) ---- */
+.festival-snow,
+.festival-confetti {
+  position: absolute;
+  top: -24px;
+  animation-name: festival-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+.festival-snow {
+  /* lucide Snowflake / Flower2 / Sparkles; one fall per shower (Festival.jsx restarts it after the 50 s gap) */
+  top: -40px;
+  line-height: 0;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.25));
+  animation-name: festival-snow-fall;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+.festival-snow.is-snow {
+  filter: drop-shadow(0 0 2px rgba(96, 140, 200, 0.95)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.6));
+}
+@keyframes festival-snow-fall {
+  to {
+    transform: translate3d(var(--drift), calc(100vh + 60px), 0) rotate(200deg);
+  }
+}
+.festival-confetti {
+  border-radius: 2px;
+  animation-name: festival-fall-spin;
+}
+@keyframes festival-fall {
+  to {
+    transform: translate3d(var(--drift), 110vh, 0);
+  }
+}
+@keyframes festival-fall-spin {
+  to {
+    transform: translate3d(var(--drift), 110vh, 0) rotate(720deg);
+  }
+}
+.festival-lights {
+  background: linear-gradient(#57534e, #57534e) 0 2px / 100% 1px no-repeat;
+}
+.festival-bulb {
+  margin-top: 1px;
+  width: 7px;
+  height: 10px;
+  border-radius: 50% 50% 45% 45%;
+  box-shadow: 0 0 6px 1px currentColor;
+  animation: festival-twinkle 1.4s ease-in-out infinite alternate;
+}
+@keyframes festival-twinkle {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+    box-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .festival-decor {
+    display: none;
+  }
+  .festival-bulb {
+    animation: none;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+}

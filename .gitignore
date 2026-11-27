@@ -1,0 +1,7 @@
+﻿node_modules/
+server/.env
+server/uploads/
+client/dist/
+
+backups/
+LOGINS.md
